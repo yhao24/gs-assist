@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>GS Assist Settings</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0; background: #1e1e2e; color: #cdd6f4;
+      font: 14px/1.45 system-ui, -apple-system, sans-serif;
+    }
+    .wrap { max-width: 1920px; margin: 0 auto; padding: 20px 24px 0; }
+    .top { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; }
+    h1 { font-size: 20px; color: #89b4fa; margin: 0; }
+    .lead { color: #a6adc8; font-size: 13px; margin: 0; }
+    h2 {
+      font-size: 13px; font-weight: 600; color: #89b4fa;
+      margin: 0 0 8px; letter-spacing: .02em; text-transform: uppercase;
+    }
+    h2 .sub { color: #cdd6f4; text-transform: none; letter-spacing: 0; }
+    .layout {
+      display: grid; grid-template-columns: minmax(360px, 1fr) minmax(420px, 1.35fr);
+      gap: 16px; align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+    .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    section {
+      background: #181825; border: 1px solid #313244;
+      border-radius: 10px; padding: 16px;
+    }
+    .muted { color: #a6adc8; font-size: 12px; margin: 0 0 12px; }
+    label {
+      display: block; color: #a6adc8; font-size: 12px; margin: 12px 0 4px;
+    }
+    input[type=text], input[type=password], input[type=number], textarea, select {
+      display: block; width: 100%;
+      background: #313244; color: #cdd6f4; border: 1px solid #45475a;
+      border-radius: 6px; padding: 7px 10px; font: inherit;
+    }
+    textarea {
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; line-height: 1.5; white-space: pre-wrap;
+    }
+    .prompts textarea { field-sizing: content; min-height: 10rem; max-height: 60vh; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: #89b4fa; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 12px; }
+    .grid2 > *, .grid3 > * { min-width: 0; }
+    .models { display: flex; flex-direction: column; gap: 10px; }
+    .model {
+      background: #1e1e2e; border: 1px solid #313244;
+      border-radius: 8px; padding: 10px 12px;
+    }
+    .model label { margin-top: 0; }
+    .model .row {
+      display: grid; grid-template-columns: minmax(180px, 2fr) minmax(110px, 1.2fr) 110px 110px auto;
+      gap: 8px; align-items: end;
+    }
+    @media (max-width: 1180px) { .model .row { grid-template-columns: 1fr 1fr; } }
+    .levels { display: flex; gap: 6px 12px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+    .levels .levels-label { margin: 0; }
+    .levels label.level { margin: 0; display: inline-flex; align-items: center; gap: 4px; color: #cdd6f4; }
+    .levels input { margin: 0; }
+    .btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer;
+      font: 13px/1.2 inherit; font-weight: 600;
+    }
+    .primary { background: #89b4fa; color: #1e1e2e; }
+    .secondary { background: #45475a; color: #cdd6f4; }
+    .danger { background: #45273a; color: #f38ba8; }
+    button:hover { filter: brightness(1.08); }
+    .bar {
+      position: sticky; bottom: 0; z-index: 5; margin-top: 16px;
+      background: #1e1e2e; border-top: 1px solid #313244;
+    }
+    .bar .btns { max-width: 1920px; margin: 0 auto; padding: 12px 24px; }
+    .bar .reset { margin-left: auto; }
+    .status { font-size: 13px; white-space: pre-wrap; }
+    .ok { color: #a6e3a1; }
+    .err { color: #f38ba8; }
+    .check { margin-top: 12px; }
+    .check table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .check th, .check td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #313244; }
+    .check th { color: #a6adc8; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .check code { font-size: 12px; }
+    .available { color: #a6e3a1; }
+    .missing { color: #f38ba8; }
+    .unlisted { margin-top: 10px; font-size: 13px; }
+    .unlisted summary { cursor: pointer; color: #a6adc8; }
+    .unlisted-row { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-bottom: 1px solid #313244; }
+    .unlisted-row code { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .unlisted-row button { padding: 4px 10px; }
+    button:disabled { opacity: .5; cursor: default; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>GS Assist</h1>
+      <p class="lead">Settings are saved in this browser. Fields you leave at their defaults follow extension updates.</p>
+    </div>
+
+    <div class="layout">
+      <div class="col">
+        <section>
+          <h2>Provider</h2>
+          <p class="muted">A local llama.cpp server keeps student work on your machine: enter its API base, and saving asks Chrome for access to it. OpenRouter and DeepSeek need an API key.</p>
+          <div class="grid2">
+            <div>
+              <label for="provider">Provider</label>
+              <select id="provider"></select>
+            </div>
+            <div>
+              <label for="api_key">API key</label>
+              <input id="api_key" type="password" autocomplete="off" spellcheck="false" placeholder="Optional for llama.cpp">
+            </div>
+          </div>
+          <div id="api-base-row">
+            <label for="api_url">API base</label>
+            <input id="api_url" type="text" spellcheck="false" placeholder="http://host:port/v1/">
+          </div>
+          <div class="grid3">
+            <div>
+              <label for="temperature">Temperature</label>
+              <input id="temperature" type="number" min="0" max="2" step="0.05">
+            </div>
+            <div>
+              <label for="max_tokens">Max tokens</label>
+              <input id="max_tokens" type="number" min="1" step="1">
+            </div>
+            <div>
+              <label for="budget">Thinking budget</label>
+              <input id="budget" type="number" min="1" step="1" placeholder="optional">
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Models · <span class="sub" id="models-provider"></span></h2>
+          <p class="muted">The Grade panel's choices for this provider; the first is the default. Tick the thinking levels each model supports. Check models lists what the provider offers, so you can add from there.</p>
+          <div class="models" id="models"></div>
+          <div class="btns" style="margin-top:10px">
+            <button class="secondary" id="add-model" type="button">Add model</button>
+          </div>
+          <div class="check" id="check-out" hidden></div>
+        </section>
+      </div>
+
+      <div class="col prompts">
+        <section>
+          <h2>System prompt</h2>
+          <p class="muted">Grading principles shared by Grade and Ask. The extension adds the output format to each request.</p>
+          <textarea id="system_prompt" spellcheck="false"></textarea>
+        </section>
+        <section>
+          <h2>Comment prompt</h2>
+          <p class="muted">Style of the student-visible comment written by Grade and by Ask regrades.</p>
+          <textarea id="comment_prompt" spellcheck="false"></textarea>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="btns">
+      <button class="primary" id="save" type="button">Save</button>
+      <button class="secondary" id="check" type="button">Check models</button>
+      <div class="status" id="status"></div>
+      <button class="danger reset" id="reset" type="button">Reset to defaults</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="config-runtime.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

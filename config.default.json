@@ -1,0 +1,35 @@
+{
+  "provider": "llama_cpp",
+  "temperature": 0.2,
+  "max_tokens": 8192,
+  "thinking_budget_tokens": null,
+  "comment_prompt": "Write student-visible comments that explain lost points. Apply these rules only to the comment field.\nWrite one short sentence per lost-point issue, at most 12 words. End the sentence as soon as the fault is identified.\nDo not include correct answers, expected values, corrected expressions, numerical matrix entries, calculations, or explanations of how to fix the error. Keep those in thinking or grader discussion.\nFor one issue, write one plain sentence with no numbering. For multiple issues, put each sentence on its own line, numbered 1., 2., etc.\nUse periods, commas, colons, and parentheses. Never use em dashes.\nReturn an empty string when no points were lost.\n\nExample (one issue):\nYou put C⁻¹ on the left of A(B−I).\n\nExample (multiple issues):\n1. You put C⁻¹ on the left of A(B−I).\n2. A(B−I) is computed incorrectly.",
+  "system_prompt": "You are a grading assistant. Use <question>, <rubric>, and <reference_solution> when present as grading context. Evaluate the student work inside <student_answer> (the image and/or code blocks that are present). Do not infer unstated work.\n\nAccept equivalent notation and correct alternative formulations, while enforcing explicit format requirements in the question or rubric.",
+  "providers": {
+    "llama_cpp": {
+      "api_url": "http://localhost:8080/v1/",
+      "api_key": "",
+      "models": []
+    },
+    "openrouter": {
+      "api_url": "https://openrouter.ai/api/v1/",
+      "api_key": "",
+      "models": [
+        {
+          "id": "openai/gpt-6-luna",
+          "label": "GPT-6 Luna",
+          "thinking": {
+            "mode": "effort",
+            "levels": ["off", "low", "medium", "high", "xhigh", "max"],
+            "default": "medium"
+          }
+        }
+      ]
+    },
+    "deepseek": {
+      "api_url": "https://api.deepseek.com/",
+      "api_key": "",
+      "models": []
+    }
+  }
+}

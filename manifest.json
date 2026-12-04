@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "GS Assist",
+  "version": "0.17.0",
+  "description": "Gradescope grading assistant powered by configurable AI providers",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://openrouter.ai/*",
+    "https://api.deepseek.com/*",
+    "https://*.amazonaws.com/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.gradescope.com/courses/*/questions/*/submissions/*/grade*"
+      ],
+      "js": [
+        "rubric-ref.js",
+        "grade-contract.js",
+        "gradescope-main.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.gradescope.com/courses/*/questions/*/submissions/*/grade*"
+      ],
+      "js": [
+        "config.js",
+        "panel.js",
+        "rubric-ref.js",
+        "grade-contract.js",
+        "gradescope-client.js",
+        "reason-display.js",
+        "context.js",
+        "evidence.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.gradescope.com/courses/*/assignments/*/rubric/edit*"
+      ],
+      "js": [
+        "panel.js",
+        "rubric-ref.js",
+        "rubric-edit.js",
+        "content-rubric.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
