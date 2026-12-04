@@ -55,11 +55,10 @@
       border-radius: 8px; padding: 10px 12px;
     }
     .model label { margin-top: 0; }
-    .model .row {
-      display: grid; grid-template-columns: minmax(180px, 2fr) minmax(110px, 1.2fr) 110px 110px auto;
-      gap: 8px; align-items: end;
-    }
-    @media (max-width: 1180px) { .model .row { grid-template-columns: 1fr 1fr; } }
+    .model .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+    .model .row label { flex: 1 1 110px; min-width: 0; }
+    .model .row label:first-child { flex: 2 1 180px; }
+    .model .row .mremove { flex: 0 0 auto; margin-left: auto; }
     .levels { display: flex; gap: 6px 12px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
     .levels .levels-label { margin: 0; }
     .levels label.level { margin: 0; display: inline-flex; align-items: center; gap: 4px; color: #cdd6f4; }
