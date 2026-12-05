@@ -6,7 +6,8 @@
   "minimum_chrome_version": "116",
   "permissions": [
     "storage",
-    "offscreen"
+    "offscreen",
+    "declarativeNetRequestWithHostAccess"
   ],
   "host_permissions": [
     "https://openrouter.ai/*",

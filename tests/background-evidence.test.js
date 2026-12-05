@@ -40,6 +40,7 @@ const context = {
       },
       onConnect: { addListener() {} },
       onMessage: { addListener() {} },
+      onInstalled: { addListener() {} },
     },
     offscreen: { createDocument: async () => {} },
   },

@@ -35,6 +35,7 @@ function createWorker(stream, remoteModel = model) {
       runtime: {
         getURL: file => `chrome-extension://test/${file}`,
         onConnect: { addListener() {} }, onMessage: { addListener() {} },
+        onInstalled: { addListener() {} },
       },
     },
     async fetch(url, init) {

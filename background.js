@@ -439,6 +439,26 @@ async function runStreamRequest(port, msg, controller) {
   port.postMessage({ type: 'result', data: parsed, reasoning, imagePrep: images.prep });
 }
 
+// llama-server rejects requests whose Origin is not on its --cors-origins list, and
+// Chrome stamps chrome-extension://<id> on every fetch from this worker. The server
+// is reached with a granted host permission, so drop Origin from the extension's own
+// requests instead of asking every grader to restart llama-server with a flag.
+const STRIP_ORIGIN_RULE_ID = 1;
+
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.declarativeNetRequest.updateDynamicRules({
+    removeRuleIds: [STRIP_ORIGIN_RULE_ID],
+    addRules: [{
+      id: STRIP_ORIGIN_RULE_ID,
+      condition: { initiatorDomains: [chrome.runtime.id], resourceTypes: ['xmlhttprequest'] },
+      action: {
+        type: 'modifyHeaders',
+        requestHeaders: [{ header: 'Origin', operation: 'remove' }],
+      },
+    }],
+  });
+});
+
 chrome.runtime.onConnect.addListener(port => {
   if (port.name !== 'grade') return;
   const controller = new AbortController();
